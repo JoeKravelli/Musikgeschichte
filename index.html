@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musikgeschichte – Überblick für die 7. Klasse</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f4f0;
+      color: #1a1a1a;
+      padding: 2rem 1rem;
+      line-height: 1.7;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 0.4rem;
+      color: #1a1a1a;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 2rem;
+    }
+
+    .wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .epoch {
+      background: #fff;
+      border: 0.5px solid rgba(0,0,0,0.15);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .epoch-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .epoch-header:hover {
+      background: #f5f4f0;
+    }
+
+    .epoch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .epoch-title {
+      font-size: 17px;
+      font-weight: 500;
+      color: #1a1a1a;
+      flex: 1;
+    }
+
+    .epoch-years {
+      font-size: 13px;
+      color: #666;
+      white-space: nowrap;
+    }
+
+    .epoch-arrow {
+      font-size: 12px;
+      color: #999;
+      transition: transform 0.25s;
+    }
+
+    .epoch-body {
+      display: none;
+      padding: 0 1.25rem 1.25rem;
+      border-top: 0.5px solid rgba(0,0,0,0.1);
+    }
+
+    .epoch-body.open {
+      display: block;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin: 1rem 0 0.35rem;
+    }
+
+    .bullet-list {
+      padding-left: 1.3rem;
+    }
+
+    .bullet-list li {
+      font-size: 14px;
+      color: #1a1a1a;
+      line-height: 1.75;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.35rem;
+    }
+
+    @media (max-width: 540px) {
+      .grid2 { grid-template-columns: 1fr; }
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 13px;
+      padding: 3px 11px;
+      border-radius: 20px;
+      border: 0.5px solid rgba(0,0,0,0.2);
+      color: #555;
+    }
+
+    .life-text {
+      font-size: 14px;
+      color: #1a1a1a;
+      line-height: 1.75;
+    }
+
+    .yt-block {
+      margin-top: 0.5rem;
+    }
+
+    .yt-piece {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 3px;
+    }
+
+    .yt-url {
+      font-size: 13px;
+      color: #1a6ebf;
+      word-break: break-all;
+      text-decoration: none;
+    }
+
+    .yt-url:hover {
+      text-decoration: underline;
+    }
+
+    .expand-all {
+      display: block;
+      margin: 0 auto 1.5rem;
+      font-size: 13px;
+      padding: 6px 18px;
+      border: 0.5px solid rgba(0,0,0,0.2);
+      border-radius: 20px;
+      background: #fff;
+      cursor: pointer;
+      color: #555;
+    }
+
+    .expand-all:hover {
+      background: #f0efeb;
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <h1>Musikgeschichte im Überblick</h1>
+  <p class="subtitle">Für die 7. Klasse – klicke auf eine Epoche, um sie aufzuklappen</p>
+  <button class="expand-all" onclick="toggleAll()">Alle aufklappen</button>
+  <div id="epochs"></div>
+</div>
+
+<script>
+const epochs = [
+  {
+    name: "Mittelalter", years: "ca. 500 – 1400", color: "#888780",
+    neuerungen: [
+      "Musik klingt einstimmig – alle singen die gleiche Melodie",
+      "Erste Versuche mit Mehrstimmigkeit entstehen (Organum)",
+      "Noten werden erfunden, damit Musik aufgeschrieben werden kann"
+    ],
+    gattungen: [
+      "Gregorianischer Choral (einstimmige Kirchengesänge)",
+      "Minnelied (Liebeslieder der Ritter)"
+    ],
+    instrumente: [
+      "Laute (eine frühe Gitarre)",
+      "Schalmei (lautes Holzblasinstrument)",
+      "Orgel in der Kirche",
+      "Trompete und Trommel im Freien"
+    ],
+    leben: "Fast alle Menschen lebten auf dem Land. Musik gab es hauptsächlich in der Kirche – zum Beten und Singen. Nur Ritter (Minnesänger) und umherziehende Spielleute machten weltliche Musik, zum Beispiel auf Märkten oder in Burgen.",
+    komponisten: ["Hildegard von Bingen", "Guillaume de Machaut"],
+    piece: "Hildegard von Bingen – Ordo Virtutum",
+    yt: "https://www.youtube.com/watch?v=KdpFHKlF5tE"
+  },
+  {
+    name: "Renaissance", years: "ca. 1400 – 1600", color: "#1D9E75",
+    neuerungen: [
+      "Mehrstimmigkeit wird zur Kunst – viele Stimmen klingen zusammen",
+      "Weltliche Musik wird genauso wichtig wie Kirchenmusik",
+      "Durch den Notendruck verbreitet sich Musik viel schneller"
+    ],
+    gattungen: [
+      "Messe (mehrstimmiges Kirchenstück)",
+      "Madrigal (weltliches Vokalstück mit Texten über Liebe und Natur)"
+    ],
+    instrumente: [
+      "Laute (Zupfinstrument, sehr beliebt)",
+      "Blockflöte",
+      "Cembalo (Vorläufer des Klaviers)",
+      "Gambe (Streichinstrument, zwischen den Knien gespielt)"
+    ],
+    leben: "Die Menschen wurden selbstbewusster – das nennt man Humanismus. Fürsten an den Höfen ließen Musiker bei sich wohnen und bezahlten sie. Musik war Teil von Festen, Tänzen und der Bildung.",
+    komponisten: ["Giovanni Palestrina", "Orlando di Lasso"],
+    piece: "Palestrina – Missa Papae Marcelli",
+    yt: "https://www.youtube.com/watch?v=9PGNaDEYBqs"
+  },
+  {
+    name: "Barock", years: "ca. 1600 – 1750", color: "#BA7517",
+    neuerungen: [
+      "Die Oper wird erfunden – Musik trifft auf Theater",
+      "Instrumente begleiten den Gesang mit festen Akkorden (Generalbass)",
+      "Dynamik und Verzierungen machen die Musik ausdrucksstärker"
+    ],
+    gattungen: [
+      "Oper",
+      "Konzert (ein Solist (ein Musiker) meist im Wechsel mit einem ganzen Orchester)",
+      "Fuge (kunstvolle Nachahmung einer Melodie in mehreren Stimmen)"
+    ],
+    instrumente: [
+      "Cembalo",
+      "Orgel",
+      "Violine",
+      "Oboe und Fagott",
+      "Trompete"
+    ],
+    leben: "Fürsten und Adlige nutzten Musik, um ihre Macht zu zeigen – je prächtiger, desto besser. Komponisten arbeiteten wie Angestellte: Sie lieferten jeden Sonntag neue Kirchenmusik oder komponierten für Hoffeste. Bach schrieb in Leipzig wöchentlich eine neue Kantate.",
+    komponisten: ["Johann Sebastian Bach", "Georg Friedrich Händel", "Antonio Vivaldi"],
+    piece: "J. S. Bach – Toccata und Fuge d-Moll BWV 565",
+    yt: "https://www.youtube.com/watch?v=Nnuq9PXbywA"
+  },
+  {
+    name: "Klassik", years: "ca. 1750 – 1820", color: "#378ADD",
+    neuerungen: [
+      "Musik wird klarer und übersichtlicher gebaut (kein Überladenes mehr)",
+      "Die Sinfonie entsteht als große Orchesterform",
+      "Das Klavier ersetzt das Cembalo – laut und leise spielen wird möglich"
+    ],
+    gattungen: [
+      "Sinfonie (4-sätziges Orchesterstück)",
+      "Sonate (für Klavier oder ein Instrument mit Klavier)",
+      "Streichquartett (2 Violinen, Viola, Cello)"
+    ],
+    instrumente: [
+      "Klavier (Hammerklavier)",
+      "Violine, Viola, Cello",
+      "Klarinette (neu!)",
+      "Horn, Flöte, Oboe"
+    ],
+    leben: "Das Bürgertum – also Kaufleute, Handwerker, Beamte – wurde wichtiger. Sie wollten selbst Konzerte besuchen und Musik machen. Öffentliche Konzerthäuser entstanden. Mozart versuchte als freier Künstler zu leben – und scheiterte fast daran.",
+    komponisten: ["Wolfgang Amadeus Mozart", "Joseph Haydn", "Ludwig van Beethoven"],
+    piece: "Mozart – Sinfonie Nr. 40 g-Moll KV 550",
+    yt: "https://www.youtube.com/watch?v=JAa6-khFBSk"
+  },
+  {
+    name: "Romantik", years: "ca. 1820 – 1900", color: "#D4537E",
+    neuerungen: [
+      "Gefühle stehen im Mittelpunkt – Musik soll berühren und erschüttern",
+      "Das Orchester wird riesig – neue Instrumente kommen dazu",
+      "Programmusik erzählt Geschichten oder malt Bilder in Tönen"
+    ],
+    gattungen: [
+      "Sinfonische Dichtung (Orchesterstück, das eine Geschichte erzählt)",
+      "Lied (Gedicht mit Klavierbegleitung)",
+      "Oper (auf dem Höhepunkt ihrer Wirkung)"
+    ],
+    instrumente: [
+      "Großes Sinfonieorchester mit bis zu 100 Musikern",
+      "Tuba (neu)",
+      "Harfe",
+      "Klavier (jetzt sehr ausdrucksstark)"
+    ],
+    leben: "Komponisten wurden wie Stars verehrt. Liszt war der erste Rockstar der Musikgeschichte: Frauen rissen sich um seine Handschuhe. Musik drückte nationale Identität aus – z. B. finische oder tschechische Volksmelodien. Konzertreisen durch ganz Europa waren normal.",
+    komponisten: ["Franz Schubert", "Frédéric Chopin", "Richard Wagner", "Franz Liszt"],
+    piece: "Schubert – Erlkönig D. 328",
+    yt: "https://www.youtube.com/watch?v=C3nxyS8BRs0"
+  },
+  {
+    name: "Moderne", years: "ca. 1900 – 1945", color: "#993C1D",
+    neuerungen: [
+      "Die Tonalität (das gewohnte Dur/Moll-System) wird aufgebrochen",
+      "Schönberg erfindet die Zwölftontechnik: alle 12 Töne sind gleich wichtig",
+      "Rhythmus wird sehr kompliziert und unregelmäßig"
+    ],
+    gattungen: [
+      "Sinfonisches Werk",
+      "Ballett (z. B. Strawinsky)",
+      "Kammermusik in neuen Klangwelten"
+    ],
+    instrumente: [
+      "Weiterhin großes Orchester",
+      "Saxofon und Jazz-Einflüsse",
+      "Klavier mit neuen Spieltechniken",
+      "Erste elektronische Klänge am Ende der Epoche"
+    ],
+    leben: "Zwei Weltkriege erschütterten Europa. Viele Komponisten mussten fliehen. Die Musik wurde schwieriger und für viele Menschen schwer zu verstehen – das Publikum war oft ratlos. Es entstand eine große Kluft zwischen Komponisten und Zuhörern, die bis heute spürbar ist.",
+    komponisten: ["Arnold Schönberg", "Igor Strawinsky", "Béla Bartók"],
+    piece: "Strawinsky – Le Sacre du Printemps",
+    yt: "https://www.youtube.com/watch?v=5UJOaGIhG7A"
+  }
+];
+
+const container = document.getElementById('epochs');
+
+epochs.forEach((e, i) => {
+  container.innerHTML += `
+  <div class="epoch" id="ep${i}">
+    <div class="epoch-header" onclick="toggle(${i})">
+      <div class="epoch-dot" style="background:${e.color}"></div>
+      <span class="epoch-title">${e.name}</span>
+      <span class="epoch-years">${e.years}</span>
+      <span class="epoch-arrow" id="arr${i}">▼</span>
+    </div>
+    <div class="epoch-body" id="body${i}">
+      <div class="grid2">
+        <div>
+          <div class="section-label">Was war neu?</div>
+          <ul class="bullet-list">${e.neuerungen.map(x=>`<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <div class="section-label">Typische Instrumente</div>
+          <ul class="bullet-list">${e.instrumente.map(x=>`<li>${x}</li>`).join('')}</ul>
+        </div>
+      </div>
+      <div class="section-label">Wichtige Gattungen &amp; Formen</div>
+      <ul class="bullet-list">${e.gattungen.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <div class="section-label">Wie lebten die Menschen?</div>
+      <p class="life-text">${e.leben}</p>
+      <div class="section-label">Bekannte Komponisten</div>
+      <div class="pill-row">${e.komponisten.map(c=>`<span class="pill">${c}</span>`).join('')}</div>
+      <div class="section-label">Typisches Stück – Link zum Reinhören</div>
+      <div class="yt-block">
+        <p class="yt-piece">${e.piece}</p>
+        <a class="yt-url" href="${e.yt}" target="_blank">${e.yt}</a>
+      </div>
+    </div>
+  </div>`;
+});
+
+function toggle(i) {
+  const body = document.getElementById('body' + i);
+  const arr = document.getElementById('arr' + i);
+  const open = body.classList.toggle('open');
+  arr.style.transform = open ? 'rotate(180deg)' : '';
+}
+
+let allOpen = false;
+function toggleAll() {
+  allOpen = !allOpen;
+  epochs.forEach((_, i) => {
+    const body = document.getElementById('body' + i);
+    const arr = document.getElementById('arr' + i);
+    if (allOpen) {
+      body.classList.add('open');
+      arr.style.transform = 'rotate(180deg)';
+    } else {
+      body.classList.remove('open');
+      arr.style.transform = '';
+    }
+  });
+  document.querySelector('.expand-all').textContent = allOpen ? 'Alle zuklappen' : 'Alle aufklappen';
+}
+</script>
+</body>
+</html>
